@@ -73,8 +73,11 @@ class statistical_test:
         w_stat, p_value = stats.wilcoxon(samples1, samples2, alternative=hypothesis)
 
         n = len(samples1)
+        differences = samples1 - samples2
+        non_zero_diffs = differences[differences != 0]
+        n_nonzero = len(non_zero_diffs)
 
-        effect_size_r = statistical_test.effect_size(w_stat, n)
+        effect_size_r = statistical_test.effect_size(w_stat, n_nonzero)
 
         return_metrics.t_statistic = w_stat
         return_metrics.p_value = p_value

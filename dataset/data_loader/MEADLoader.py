@@ -58,9 +58,13 @@ class MEADLoader(BaseLoader):
             self.align_signals = None
 
         self.use_high_quality_samples = hydra_config.training.high_quality_samples.enabled
+        self.use_low_quality_samples = hydra_config.training.low_quality_samples.enabled
 
         if self.use_high_quality_samples:
             self.high_quality_samples = np.load(hydra_config.training.high_quality_samples.path)
+
+        if self.use_low_quality_samples:
+            self.low_quality_samples = np.load(hydra_config.training.low_quality_samples.path)
 
         if name == "train":
             self.split_path = config_data.SPLIT_PATH
@@ -113,6 +117,9 @@ class MEADLoader(BaseLoader):
                             # This should only be used when the model is pretrained
                             if self.use_high_quality_samples and vid not in self.high_quality_samples:
                                 print(f"Skipping video {vid} because it is not in the high quality samples list")
+                                continue
+                            if self.use_low_quality_samples and vid not in self.low_quality_samples:
+                                print(f"Skipping video {vid} because it is not in the low quality samples list")
                                 continue
                             start = time.time()
                             subject_index = subject.split(os.sep)[-1]
